@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dealvora.in - Best Online Deals</title>
+<style>
+  /* Reset and base */
+  * {
+    box-sizing: border-box;
+  }
+  body, h1, h2, h3, p, ul, li, a, button {
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background: #f5f7fa;
+    color: #222;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  a {
+    color: #0077cc;
+    text-decoration: none;
+  }
+  a:hover, button:hover {
+    text-decoration: underline;
+  }
+  header, footer {
+    background-color: #1a73e8;
+    color: white;
+    padding: 10px 20px;
+  }
+  header nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header nav .logo {
+    font-weight: 700;
+    font-size: 1.4rem;
+  }
+  header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+  header nav ul li {
+    font-weight: 600;
+  }
+  /* Footer */
+  footer {
+    text-align: center;
+    margin-top: auto;
+    font-size: 0.9rem;
+  }
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px 40px;
+  }
+  /* Hero Section */
+  .hero {
+    background: #eff6ff;
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+  .hero h1 {
+    font-size: 2rem;
+    color: #1a73e8;
+    margin-bottom: 10px;
+  }
+  /* Button */
+  .btn-primary {
+    display: inline-block;
+    background-color: #1a73e8;
+    color: white;
+    padding: 12px 24px;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    font-size: 1rem;
+  }
+  .btn-primary:hover {
+    background-color: #155ab6;
+  }
+  /* Deals section */
+  .deals-section {
+    margin-bottom: 40px;
+  }
+  .deals-section h2 {
+    font-size: 1.75rem;
+    margin-bottom: 20px;
+    color: #222;
+  }
+  .deals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 18px;
+  }
+  .deal-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .deal-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    background: #fafafa;
+  }
+  .deal-card-content {
+    padding: 14px 12px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .deal-card-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+    color: #1a73e8;
+  }
+  .deal-card-content p.desc {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 10px;
+    flex-grow: 1;
+  }
+  .deal-price {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #d32f2f;
+  }
+  .deal-btn {
+    background-color: #1a73e8;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .deal-btn:hover {
+    background-color: #135ab6;
+  }
+  /* Categories section */
+  .categories-section {
+    margin-bottom: 40px;
+  }
+  .categories-section h2 {
+    font-size: 1.75rem;
+    margin-bottom: 20px;
+    color: #222;
+  }
+  .categories-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+  }
+  .category-item {
+    background: #1a73e8;
+    color: white;
+    border-radius: 24px;
+    padding: 12px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+    min-width: 110px;
+    text-align: center;
+  }
+  .category-item:hover {
+    background-color: #155ab6;
+  }
+  /* Contact and about content */
+  .content-section {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 8px rgb(0 0 0 / 0.1);
+    max-width: 720px;
+    margin: 20px auto 40px;
+  }
+  .content-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #1a73e8;
+    text-align: center;
+  }
+  .content-section p {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+  /* Responsive Nav Hamburger */
+  @media (max-width: 768px) {
+    header nav ul {
+      flex-direction: column;
+      background-color: #1a73e8;
+      position: absolute;
+      top: 60px;
+      right: 0;
+      width: 200px;
+      display: none;
+      border-radius: 0 0 0 8px;
+    }
+    header nav ul.show {
+      display: flex;
+    }
+    header nav .menu-toggle {
+      cursor: pointer;
+      font-size: 1.5rem;
+      user-select: none;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="container" aria-label="Primary Navigation">
+    <div class="logo">Dealvora.in</div>
+    <ul id="nav-list" role="menu">
+      <li role="none"><a href="index.html" role="menuitem" aria-current="page">Home</a></li>
+      <li role="none"><a href="deals.html" role="menuitem">Deals</a></li>
+      <li role="none"><a href="categories.html" role="menuitem">Categories</a></li>
+      <li role="none"><a href="about.html" role="menuitem">About</a></li>
+      <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+    </ul>
+    <div id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</div>
+  </nav>
+</header>
+
+<main class="container" id="main-content">
+  <!-- Home page content -->
+  <section class="hero" aria-label="Hero Section">
+    <h1>Dealvora.in – Best Online Deals in One Place</h1>
+    <a href="deals.html" class="btn-primary" aria-label="View Deals Button">View Deals</a>
+  </section>
+  
+  <section class="deals-section" aria-labelledby="top-deals-title">
+    <h2 id="top-deals-title">Today’s Top Deals</h2>
+    <div class="deals-grid" id="today-deals" aria-live="polite" aria-relevant="all">
+      <!-- Deals cards loaded by JS -->
+    </div>
+  </section>
+
+  <section class="categories-section" aria-labelledby="categories-title">
+    <h2 id="categories-title">Categories</h2>
+    <div class="categories-list" role="list" id="categories-list">
+      <div class="category-item" tabindex="0" role="listitem" data-category="Mobiles">Mobiles</div>
+      <div class="category-item" tabindex="0" role="listitem" data-category="Clothes">Clothes</div>
+      <div class="category-item" tabindex="0" role="listitem" data-category="Electronics">Electronics</div>
+      <div class="category-item" tabindex="0" role="listitem" data-category="Home">Home</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© Dealvora.in</p>
+</footer>
+
+<script>
+  // Responsive Nav Toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const navList = document.getElementById('nav-list');
+  menuToggle.addEventListener('click', () => {
+    const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!expanded));
+    navList.classList.toggle('show');
+  });
+
+  /* Deals Data Placeholder */
+  const dealsData = [
+    {
+      name: "Redmi Note 11 Pro",
+      description: "6GB RAM, 128GB Storage, AMOLED Display",
+      price: "₹13,999",
+      image: "https://images-na.ssl-images-amazon.com/images/I/71i-0Ff8wEL._SL1500_.jpg",
+      link: "https://www.amazon.in/placeholder-affiliate-link"
+    },
+    {
+      name: "Men's Casual Shirt",
+      description: "Slim Fit Cotton Shirt, Blue Color",
+      price: "₹799",
+      image: "https://rukminim1.flixcart.com/image/612/612/kz4p1jk0/shirt/f/k/i/m-french-blue-fabblend-original-imagbagdztmbfzah.jpeg",
+      link: "https://www.flipkart.com/placeholder-affiliate-link"
+    },
+    {
+      name: "Boat Airdopes 121v2",
+      description: "Truly Wireless Earbuds with Mic & Charging Case",
+      price: "₹999",
+      image: "https://images-na.ssl-images-amazon.com/images/I/61OjT0109uL._SX679_.jpg",
+      link: "https://www.amazon.in/placeholder-affiliate-link"
+    },
+    {
+      name: "Meesho Women's Kurta",
+      description: "Cotton Straight Kurta with Printed Design",
+      price: "₹699",
+      image: "https://images.meesho.com/images/products/53438861/orxhc_512.jpg",
+      link: "https://www.meesho.com/placeholder-affiliate-link"
+    },
+    {
+      name: "Samsung 32 inch HD TV",
+      description: "HD Ready LED TV, Model 2023",
+      price: "₹12,499",
+      image: "https://images.samsung.com/is/image/samsung/in-32inch-hd-ready-led-tv-lx-2023-model-un32t4340afxzv-403343208",
+      link: "https://www.amazon.in/placeholder-affiliate-link"
+    }
+  ];
+
+  // Inject deals cards into Today’s Top Deals
+  const dealsContainer = document.getElementById('today-deals');
+
+  function createDealCard(deal) {
+    const card = document.createElement('article');
+    card.className = 'deal-card';
+    card.setAttribute('tabindex', '0');
+    
+    card.innerHTML = `
+      <img src="${deal.image}" alt="${deal.name} image" loading="lazy" />
+      <div class="deal-card-content">
+        <h3>${deal.name}</h3>
+        <p class="desc">${deal.description}</p>
+        <div class="deal-price">${deal.price}</div>
+        <a href="${deal.link}" target="_blank" rel="noopener noreferrer" class="deal-btn" aria-label="Get deal for ${deal.name}">Get Deal</a>
+      </div>
+    `;
+    return card;
+  }
+
+  dealsData.forEach(deal => {
+    dealsContainer.appendChild(createDealCard(deal));
+  });
+</script>
+
+</body>
+</html>
